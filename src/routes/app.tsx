@@ -7,6 +7,7 @@ import { requireAuth } from "~/server/auth";
 import { getSettings } from "~/server/settings";
 import { useIsInkTheme } from "~/lib/hooks/use-app-theme";
 import { InkFilters } from "~/components/ink/ink-filters";
+import { InkUiIcon } from "~/components/ink/ink-category-icons";
 
 export const Route = createFileRoute("/app")({
   beforeLoad: async () => await requireAuth(),
@@ -43,7 +44,7 @@ function BottomNavItem({ icon, label, isActive, onClick }: BottomNavItemProps) {
       >
         {icon}
       </span>
-      {/* Ink theme: the kanji alone, the label stays for screen readers. */}
+      {/* Ink theme: the brush icon alone, the label stays for screen readers. */}
       <span className={cn(isInk && "sr-only")}>{label}</span>
     </button>
   );
@@ -55,13 +56,6 @@ function MobileBottomNav() {
   const pathname = location.pathname;
   const isInk = useIsInkTheme();
 
-  // Ink theme swaps the icons for single kanji: history, chart, settings.
-  const kanjiIcon = (kanji: string) => (
-    <span aria-hidden="true" className="text-xl font-medium leading-none">
-      {kanji}
-    </span>
-  );
-
   const isHistory = RouteMatchers.isHistoryRoute(pathname);
   const isCharts = RouteMatchers.isChartsRoute(pathname);
   const isSettings = RouteMatchers.isSettingsRoute(pathname);
@@ -70,7 +64,7 @@ function MobileBottomNav() {
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 pb-safe supports-[backdrop-filter]:bg-background/85 supports-[backdrop-filter]:backdrop-blur-md">
       <nav className="mx-auto flex h-16 max-w-xl items-center px-2">
         <BottomNavItem
-          icon={isInk ? kanjiIcon("歴") : <History size={21} />}
+          icon={isInk ? <InkUiIcon icon="history" className="size-[22px]" /> : <History size={21} />}
           label="History"
           isActive={isHistory}
           onClick={() => {
@@ -81,13 +75,13 @@ function MobileBottomNav() {
           }}
         />
         <BottomNavItem
-          icon={isInk ? kanjiIcon("図") : <LineChart size={21} />}
+          icon={isInk ? <InkUiIcon icon="charts" className="size-[22px]" /> : <LineChart size={21} />}
           label="Charts"
           isActive={isCharts}
           onClick={() => router.navigate({ to: Routes.charts() })}
         />
         <BottomNavItem
-          icon={isInk ? kanjiIcon("設") : <Settings2 size={21} />}
+          icon={isInk ? <InkUiIcon icon="settings" className="size-[22px]" /> : <Settings2 size={21} />}
           label="Settings"
           isActive={isSettings}
           onClick={() => router.navigate({ to: Routes.settings() })}

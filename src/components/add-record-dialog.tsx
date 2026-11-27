@@ -19,6 +19,7 @@ import {
 import { Input } from "~/components/ui/input";
 import { useIsInkTheme } from "~/lib/hooks/use-app-theme";
 import { CategoryGlyph } from "~/components/category-glyph";
+import { InkUiIcon } from "~/components/ink/ink-category-icons";
 import { useDebounce } from "~/lib/hooks/use-debounce";
 import { usePreviousMonth } from "~/lib/hooks/use-month-navigation";
 import {
@@ -667,7 +668,7 @@ export function AddRecordDialog({
           {isEditMode ? (
             <PencilIcon className="h-6 w-6" />
           ) : isInk ? (
-            <span aria-hidden="true">記</span>
+            <InkUiIcon icon="add" className="size-7" />
           ) : (
             <Plus className="h-6 w-6" />
           )}
