@@ -22,6 +22,7 @@ export function MonthlyHeader({
 }: MonthlyHeaderProps) {
   const { data: balanceData, isLoading } = useBalanceQuery();
   const isInk = useIsInkTheme();
+  const monthLabel = kanjiMonth(month);
 
   const balance = balanceData?.currentBalance ?? 0;
   const isPositiveBalance = balance >= 0;
@@ -32,9 +33,16 @@ export function MonthlyHeader({
         {isInk && (
           <div
             aria-hidden="true"
-            className="border-l border-border pl-1.5 text-[28px] font-medium leading-none tracking-[0.3em] [writing-mode:vertical-rl]"
+            className={cn(
+              "border-l border-border pl-1.5 font-medium leading-none [writing-mode:vertical-rl]",
+              // 十一月 and 十二月 have a third character: set them smaller and
+              // tighter so they take the same height (~73px) as other months.
+              monthLabel.length > 2
+                ? "text-[23px] tracking-[0.05em]"
+                : "text-[28px] tracking-[0.3em]"
+            )}
           >
-            {kanjiMonth(month)}
+            {monthLabel}
           </div>
         )}
         <div className="min-w-0">
