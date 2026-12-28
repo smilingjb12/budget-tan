@@ -114,16 +114,16 @@ function ThemePreview({ themeId }: { themeId: ThemeId }) {
     >
       <div className="flex items-center justify-between">
         <span
-          className="text-[10px] font-semibold"
-          style={{ fontFamily: '"Bricolage Grotesque", sans-serif' }}
+          className="text-[10px]"
+          style={{ fontFamily: '"Bricolage Grotesque", sans-serif', fontWeight: 600 }}
         >
           September
         </span>
         <span className="h-1.5 w-1.5 rounded-full" style={{ background: "#F6AE31" }} />
       </div>
       <span
-        className="text-base font-semibold"
-        style={{ fontFamily: '"Inter Tight", sans-serif' }}
+        className="text-base"
+        style={{ fontFamily: '"Inter Tight", sans-serif', fontWeight: 600 }}
       >
         €2,184
       </span>

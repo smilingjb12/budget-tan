@@ -203,8 +203,7 @@
    * The serif sets smaller than the grotesque, so the ink theme runs every text
    * size one pixel larger. Line heights stay as they are.
    */
-  [data-theme="ink-and-seal"] .text-\[11px\],
-  [data-theme="ink-and-seal"] .eyebrow {
+  [data-theme="ink-and-seal"] .text-\[11px\] {
     font-size: 12px;
   }
 
@@ -234,6 +233,28 @@
 
   [data-theme="ink-and-seal"] .text-xl {
     font-size: 21px;
+  }
+
+  /*
+   * Ink theme type: one voice for English and Japanese alike. Labels read as
+   * plain lowercase next to the kanji, nothing is squeezed (the tight tracking
+   * is meant for the grotesque), and text is medium throughout so that only
+   * amounts (.figures) carry semibold.
+   */
+  [data-theme="ink-and-seal"] .eyebrow {
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  [data-theme="ink-and-seal"] .tracking-tight {
+    letter-spacing: 0;
+  }
+
+  [data-theme="ink-and-seal"] .font-normal:not(.figures),
+  [data-theme="ink-and-seal"] .font-semibold:not(.figures),
+  [data-theme="ink-and-seal"] .font-bold:not(.figures) {
+    font-weight: 500;
   }
 
   /*
@@ -301,6 +322,7 @@
   .hanko {
     @apply inline-flex shrink-0 select-none items-center justify-center rounded-[5px] bg-primary leading-none text-primary-foreground;
     font-family: "Zen Old Mincho", serif;
+    font-weight: 600;
     rotate: -6deg;
   }
 
